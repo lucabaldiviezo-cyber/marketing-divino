@@ -3,7 +3,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tu Marketing Divino</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -22,10 +21,8 @@
         }
     </script>
     
-    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -142,13 +139,11 @@
             </div>
         </div>
 
-        <!-- Contenedor con Perspectiva 3D -->
         <div class="lg:col-span-7 flex flex-col items-center justify-center mt-10 lg:mt-0">
             <span class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-4 animate-pulse">Explorá las propuestas</span>
             
             <div class="cards-grid-container" id="cards-container">
                 
-                <!-- Tarjeta 1 -->
                 <div id="card-1" data-target="seccion1" class="interactive-card w-full bg-brand-deep text-white p-6 rounded-3xl shadow-lg border border-slate-800">
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex space-x-1.5">
@@ -170,7 +165,6 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 2 -->
                 <div id="card-2" data-target="seccion2" class="interactive-card w-full bg-white dark:bg-brand-surface text-brand-deep dark:text-white p-6 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-800">
                     <div class="flex justify-between items-center mb-4">
                         <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
@@ -188,7 +182,6 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 3 -->
                 <div id="card-3" data-target="seccion3" class="interactive-card w-full bg-white dark:bg-brand-surface text-brand-deep dark:text-white p-6 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-800">
                     <div class="flex justify-between items-center mb-4">
                         <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
@@ -210,7 +203,6 @@
         </div>
     </main>
 
-    <!-- Apartado Explicativo Integrado -->
     <section id="apartado-explicativo" class="w-full max-w-5xl mx-auto px-6 py-12 my-12 bg-white dark:bg-brand-surface rounded-[2.5rem] border border-slate-200/60 dark:border-slate-800 shadow-xl transition-colors duration-300">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
@@ -264,7 +256,6 @@
                             <span id="page-price" class="text-4xl font-extrabold text-brand-deep dark:text-white">$0</span>
                         </div>
                         
-                        <!-- Banner de Promoción Transferencia (Apartado Principal) -->
                         <div class="mt-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start gap-2">
                             <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             <div class="text-xs">
@@ -286,7 +277,6 @@
         </div>
     </section>
 
-    <!-- ================= MODAL CORREGIDO ================= -->
     <div id="pancarta-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-deep/60 backdrop-blur-md hidden opacity-0">
         <div id="modal-content-card" class="bg-white dark:bg-brand-surface w-full max-w-5xl rounded-[2.5rem] border border-slate-200/60 dark:border-slate-800 shadow-2xl relative overflow-hidden transform scale-95 transition-all duration-300 max-h-[90vh] overflow-y-auto">
             
@@ -353,7 +343,6 @@
                                 <span id="modal-price" class="text-4xl font-extrabold text-brand-deep dark:text-white">$0</span>
                             </div>
 
-                            <!-- Banner de Promoción Transferencia (Modal) -->
                             <div class="mt-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start gap-2">
                                 <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 <div class="text-xs">
@@ -383,71 +372,132 @@
 
         let servicioSeleccionado = 'seccion1';
 
-        // --- ANIMACIÓN SECUENCIAL (STAGGER) DE ENTRADA ---
+        // --- ANIMACIÓN SECUENCIAL (STAGGER) DE ENTRADA Y DETECCIÓN MÓVIL ---
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
         window.addEventListener('DOMContentLoaded', () => {
-            gsap.fromTo('.interactive-card', 
-                { opacity: 0, y: 60, rotationX: -15 },
-                { opacity: 1, y: 0, rotationX: 0, duration: 0.8, stagger: 0.15, ease: 'power4.out' }
-            );
+            if (!isMobile) {
+                // Entrada limpia con efecto de rotación suave en perspectiva para escritorios
+                gsap.fromTo('.interactive-card', 
+                    { opacity: 0, y: 60, rotationX: -15 },
+                    { opacity: 1, y: 0, rotationX: 0, duration: 0.8, stagger: 0.15, ease: 'power4.out' }
+                );
+            } else {
+                // Entrada ágil para móviles, delegando el efecto estético al scroll posterior
+                gsap.fromTo('.interactive-card', 
+                    { opacity: 0, y: 30 },
+                    { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' }
+                );
+            }
             // Inicializar precios de la página principal dinámicamente con la sección activa
             actualizarPreciosApartado(servicioSeleccionado);
         });
 
-        // --- EFECTO INTERACTIVO 3D TILT EFFECT ---
-        document.querySelectorAll('.interactive-card').forEach(card => {
-            
-            card.addEventListener('mousemove', function(e) {
-                const rect = this.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                
-                gsap.to(this, {
-                    rotationY: x * 20,  
-                    rotationX: -y * 20, 
-                    z: 15,              
-                    scale: 1.03,
-                    boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.45)",
-                    duration: 0.1,      
-                    ease: "power1.out"
+        // --- INTERACCIONES DINÁMICAS DIFERENCIADAS (MÓVIL VS PC) ---
+        if (!isMobile) {
+            // --- COMPORTAMIENTO PREMIUM PARA PC (TILT 3D INTEGRAL) ---
+            document.querySelectorAll('.interactive-card').forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    
+                    gsap.to(this, {
+                        rotationY: x * 20,  
+                        rotationX: -y * 20, 
+                        z: 15,              
+                        scale: 1.03,
+                        boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.45)",
+                        duration: 0.1,      
+                        ease: "power1.out"
+                    });
+
+                    gsap.to(this.querySelector('img'), {
+                        scale: 1.08,
+                        x: x * 10,
+                        y: y * 10,
+                        duration: 0.2,
+                        ease: "power1.out"
+                    });
                 });
 
-                gsap.to(this.querySelector('img'), {
-                    scale: 1.08,
-                    x: x * 10,
-                    y: y * 10,
-                    duration: 0.2,
-                    ease: "power1.out"
+                card.addEventListener('mouseleave', function() {
+                    gsap.to(this, {
+                        rotationY: 0,
+                        rotationX: 0,
+                        z: 0,
+                        scale: 1,
+                        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+
+                    gsap.to(this.querySelector('img'), {
+                        scale: 1,
+                        x: 0,
+                        y: 0,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                });
+
+                card.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-target');
+                    if (targetSection) {
+                        ejecutarScrollAPagina(targetSection);
+                    }
+                });
+            });
+        } else {
+            // --- COMPORTAMIENTO PREMIUM PARA CELULARES (SCROLL REVEAL & 3D TILT EFFECT) ---
+            window.addEventListener('scroll', () => {
+                const triggerPoint = window.innerHeight * 0.85; 
+                const centerPoint = window.innerHeight * 0.5;
+
+                document.querySelectorAll('.interactive-card').forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    
+                    // Comprobamos si la tarjeta se encuentra dentro del área visible del smartphone
+                    if (rect.top < triggerPoint && rect.bottom > 0) {
+                        const cardCenter = rect.top + (rect.height / 2);
+                        const distanceFromCenter = (cardCenter - centerPoint) / centerPoint; // Ratio normalizado de -1 a 1
+                        
+                        // Sofisticación visual: rotación progresiva en el eje X y escalado de enfoque central
+                        const rotationX = Math.max(-12, Math.min(0, distanceFromCenter * 15));
+                        const scale = Math.max(0.96, Math.min(1.02, 1 - Math.abs(distanceFromCenter) * 0.08));
+                        const imgScale = Math.max(1, Math.min(1.05, 1 + Math.abs(distanceFromCenter) * 0.05));
+
+                        gsap.to(card, {
+                            rotationX: rotationX,
+                            scale: scale,
+                            z: 10,
+                            duration: 0.4,
+                            ease: "power1.out",
+                            overwrite: "auto"
+                        });
+
+                        // Desplazamiento sutil parallax invertido para la foto interna
+                        gsap.to(card.querySelector('img'), {
+                            scale: imgScale,
+                            y: distanceFromCenter * -8,
+                            duration: 0.4,
+                            ease: "power1.out",
+                            overwrite: "auto"
+                        });
+                    }
                 });
             });
 
-            card.addEventListener('mouseleave', function() {
-                gsap.to(this, {
-                    rotationY: 0,
-                    rotationX: 0,
-                    z: 0,
-                    scale: 1,
-                    boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                    duration: 0.5,
-                    ease: "power2.out"
-                });
-
-                gsap.to(this.querySelector('img'), {
-                    scale: 1,
-                    x: 0,
-                    y: 0,
-                    duration: 0.5,
-                    ease: "power2.out"
+            // Evento Click/Tap directo e inmediato optimizado para entornos móviles
+            document.querySelectorAll('.interactive-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-target');
+                    if (targetSection) ejecutarScrollAPagina(targetSection);
                 });
             });
+        }
 
-            card.addEventListener('click', function() {
-                const targetSection = this.getAttribute('data-target');
-                if (targetSection) {
-                    ejecutarScrollAPagina(targetSection);
-                }
-            });
-        });
-
+        // --- SISTEMA INTERNO: ACTUALIZACIÓN DE PRECIOS, VENTANA MODAL Y TABS ---
         function actualizarPreciosApartado(tabId) {
             const data = serviciosData[tabId];
             const priceEl = document.getElementById('page-price');
@@ -466,7 +516,6 @@
             document.getElementById('apartado-explicativo').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // --- MANEJO DEL MODAL ---
         function abrirPancartaModal(tabId) {
             const modal = document.getElementById('pancarta-modal');
             const modalContent = document.getElementById('modal-content-card');
@@ -523,7 +572,7 @@
             alert(`Procesando acción comercial para el servicio activo.`);
         }
 
-        // --- MODO OSCURO ---
+        // --- MANEJO DEL MODO OSCURO (DARK MODE) ---
         const themeToggleBtn = document.getElementById('theme-toggle');
         const darkIcon = document.getElementById('theme-toggle-dark-icon');
         const lightIcon = document.getElementById('theme-toggle-light-icon');
