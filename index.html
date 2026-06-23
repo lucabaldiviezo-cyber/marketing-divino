@@ -1,0 +1,554 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Marketing Divino</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#091124',     
+                            surface: '#0d1b3e',  
+                            accent: '#3b82f6',   
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Contenedor con perspectiva para el efecto 3D */
+        .cards-grid-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        @media (min-width: 640px) {
+            .cards-grid-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+        .interactive-card {
+            cursor: pointer;
+            transform-style: preserve-3d;
+            will-change: transform;
+            opacity: 0; /* Se maneja con GSAP en la entrada */
+        }
+        .interactive-card img {
+            will-change: transform;
+            transform-origin: center center;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-brand-deep dark:bg-brand-deep dark:text-slate-100 antialiased min-h-screen flex flex-col justify-between overflow-x-hidden transition-colors duration-300">
+
+    <header class="w-full max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <span class="font-extrabold text-xl tracking-tight dark:text-white">Tu Marketing Divino</span>
+            <span class="text-xs bg-blue-100 dark:bg-brand-accent/20 text-brand-accent border border-blue-200 dark:border-brand-accent/30 px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1 animate-pulse">
+                Cupos Abiertos Julio <span>→</span>
+            </span>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <nav class="hidden md:flex items-center space-x-1 bg-white/80 dark:bg-brand-surface/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-1 rounded-full shadow-sm text-sm font-medium text-slate-600 dark:text-slate-300">
+                <button onclick="abrirPancartaModal('seccion1')" class="px-4 py-1.5 rounded-full hover:text-brand-accent dark:hover:text-white transition">Servicios</button>
+                <a href="https://wa.me/tu-numero" target="_blank" class="px-4 py-1.5 rounded-full hover:text-brand-accent dark:hover:text-white transition">Contacto</a>
+                <div class="flex items-center space-x-1 bg-slate-100 dark:bg-brand-deep text-slate-800 dark:text-slate-200 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-green-500 inline-block animate-pulse"></span>
+                    <span>Mar Activa</span>
+                </div>
+            </nav>
+
+            <button id="theme-toggle" class="p-2.5 rounded-full bg-white dark:bg-brand-surface border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-brand-deep transition shadow-sm" aria-label="Cambiar tema">
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 14.121l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 111.414 1.414zm-.707-11.314a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8 8 0 1010.586 10.586z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center flex-grow">
+        
+        <div class="lg:col-span-5 flex flex-col justify-center space-y-8 lg:pr-6">
+            <div class="space-y-4">
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-brand-deep dark:text-white">
+                    Tu Marketing <br> <span class="bg-gradient-to-r from-blue-600 via-brand-accent to-sky-400 bg-clip-text text-transparent">Divino</span>
+                </h1>
+                <p class="text-2xl md:text-3xl font-bold tracking-tight text-slate-700 dark:text-slate-200 leading-snug">
+                    Mar García | Activa tus redes
+                </p>
+            </div>
+
+            <p class="text-lg font-medium text-brand-accent border-brand-accent pl-0 italic">
+                Impulsando marcas comerciales con contenido magnético.
+            </p>
+
+            <p class="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-xl leading-relaxed">
+                Te ayudo a guiar, estructurar y potenciar tus redes sociales mediante estrategias de contenido de alta conversión y producciones estéticas impecables.
+            </p>
+
+            <div class="space-y-4 max-w-md">
+                <a href="https://wa.me/tu-numero" target="_blank" class="flex items-center justify-between bg-brand-deep dark:bg-white text-white dark:text-brand-deep p-4 rounded-2xl font-medium text-sm shadow-xl hover:bg-slate-900 dark:hover:bg-slate-100 transition duration-300 group">
+                    <div class="flex flex-col text-left">
+                        <span class="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-wider font-bold">¿Listo para estallar tus ventas?</span>
+                        <span class="text-base font-semibold">Reservar Asesoría Privada</span>
+                    </div>
+                    <div class="bg-brand-accent text-white p-2 rounded-xl group-hover:translate-x-1 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="abrirPancartaModal('seccion1')" class="bg-white dark:bg-brand-surface text-brand-deep dark:text-white border border-slate-200 dark:border-slate-800 p-4 rounded-2xl font-medium text-sm flex items-center justify-between transition hover:border-brand-accent shadow-sm group">
+                        <span>Ver Packs</span>
+                        <span class="text-brand-accent font-bold">→</span>
+                    </button>
+                    <button onclick="abrirPancartaModal('seccion2')" class="bg-white dark:bg-brand-surface text-brand-deep dark:text-white border border-slate-200 dark:border-slate-800 p-4 rounded-2xl font-medium text-sm flex items-center justify-between transition hover:border-brand-accent shadow-sm group">
+                        <span>Servicios Online</span>
+                        <span class="text-brand-accent font-bold">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor con Perspectiva 3D -->
+        <div class="lg:col-span-7 flex flex-col items-center justify-center mt-10 lg:mt-0">
+            <span class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-4 animate-pulse">Explorá las propuestas</span>
+            
+            <div class="cards-grid-container" id="cards-container">
+                
+                <!-- Tarjeta 1 -->
+                <div id="card-1" data-target="seccion1" class="interactive-card w-full bg-brand-deep text-white p-6 rounded-3xl shadow-lg border border-slate-800">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex space-x-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full font-mono font-bold">Presencial</span>
+                    </div>
+                    <p class="text-xl font-bold tracking-tight leading-snug mb-4">
+                        Tu negocio <span class="text-emerald-400">en mi perfil</span> (Salta).
+                    </p>
+                    <div class="w-full h-40 rounded-2xl overflow-hidden mb-4 shadow-inner">
+                        <img src="https://i.ibb.co/zWnMXQht/Whats-App-Image-2026-06-22-at-12-54-48-1.jpg" alt="Estrategia Salta" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-slate-400">
+                        <span>Estrategia + Cobertura</span>
+                        <span class="text-emerald-400 font-bold">Ver Precio →</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div id="card-2" data-target="seccion2" class="interactive-card w-full bg-white dark:bg-brand-surface text-brand-deep dark:text-white p-6 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
+                        <span class="text-[10px] uppercase tracking-widest text-brand-accent bg-blue-500/10 px-2.5 py-0.5 rounded-full font-mono font-bold">A Distancia</span>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight leading-snug mb-4">
+                        Producción Estratégica <span class="text-brand-accent">Online</span>.
+                    </h3>
+                    <div class="w-full h-40 rounded-2xl overflow-hidden mb-4">
+                        <img src="https://i.ibb.co/TMY5XKKf/Whats-App-Image-2026-06-22-at-12-54-48.jpg" alt="Contenido Online" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
+                        <span>Todo el país</span>
+                        <span class="text-brand-accent font-bold">Ver Precio →</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div id="card-3" data-target="seccion3" class="interactive-card w-full bg-white dark:bg-brand-surface text-brand-deep dark:text-white p-6 rounded-3xl shadow-lg border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <span class="text-[10px] uppercase tracking-widest text-indigo-500 bg-indigo-500/10 px-2.5 py-0.5 rounded-full font-mono font-bold">Sesión 1 a 1</span>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight leading-snug mb-4">
+                        Asesoría Virtual <span class="text-indigo-400">Estratégica</span>.
+                    </h3>
+                    <div class="w-full h-40 rounded-2xl overflow-hidden mb-4">
+                        <img src="https://i.ibb.co/zWnMXQht/Whats-App-Image-2026-06-22-at-12-54-48-1.jpg" alt="Asesoría Uno a Uno" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
+                        <span>Optimización de Feed</span>
+                        <span class="text-indigo-500 dark:text-indigo-400 font-bold">Ver Precio →</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Apartado Explicativo Integrado -->
+    <section id="apartado-explicativo" class="w-full max-w-5xl mx-auto px-6 py-12 my-12 bg-white dark:bg-brand-surface rounded-[2.5rem] border border-slate-200/60 dark:border-slate-800 shadow-xl transition-colors duration-300">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <div class="lg:col-span-7">
+                <div id="seccion1-page" class="tab-content active">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-3 py-1 rounded-full">Estrategia + Cobertura</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-brand-deep dark:text-white mt-4 mb-6">ESTRATEGIA, EDICIÓN Y DIFUSIÓN COMPLETA (PRESENCIAL)</h2>
+                    <div class="text-slate-600 dark:text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
+                        <p>¿Querés que tu marca llegue a miles de personas pero no tenés tiempo de guionar o editar? Este pack combina mi estrategia de comunicación, producción audiovisual en Salta y el alcance de mis redes.</p>
+                        <p class="font-semibold text-brand-deep dark:text-white">¿Cómo trabajamos?</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Cobertura local:</strong> Me traslado a tu local en Salta Capital.</li>
+                            <li><strong>Tomas Estéticas:</strong> Producción premium en alta definición.</li>
+                            <li><strong>Edición:</strong> 1 reel estratégico y 2 historias con gancho.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="seccion2-page" class="tab-content">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent bg-blue-500/10 px-3 py-1 rounded-full">100% Online</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-brand-deep dark:text-white mt-4 mb-6">ESTRATEGIA Y DIFUSIÓN A DISTANCIA</h2>
+                    <div class="text-slate-600 dark:text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
+                        <p>Ideal para marcas que ya producen su propio material pero necesitan la ingeniería y el alcance de una estructura de alta conversión.</p>
+                        <p class="font-semibold text-brand-deep dark:text-white">¿Cómo trabajamos?</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Envío de crudos:</strong> Compartís tus clips y fotos mediante Drive.</li>
+                            <li><strong>Estructura Magnética:</strong> Armo la narrativa y locución profesional.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="seccion3-page" class="tab-content">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-500 bg-indigo-500/10 px-3 py-1 rounded-full">Mentoría 1 a 1</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-brand-deep dark:text-white mt-4 mb-6">ASESORÍA VIRTUAL PARA POTENCIAR TU CUENTA</h2>
+                    <div class="text-slate-600 dark:text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
+                        <p>Auditoría privada en vivo de tu ecosistema para corregir errores visuales y trazar un plan de monetización claro de tu comunidad.</p>
+                        <p class="font-semibold text-brand-deep dark:text-white">¿Qué optimizaremos?</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Embudo de Ventas:</strong> Biografía clara y llamadas a la acción eficientes.</li>
+                            <li><strong>Plan de Acción:</strong> Tareas exactas a realizar los siguientes 15 días.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-50 dark:bg-brand-deep/60 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <span class="text-xs uppercase font-bold text-slate-400 tracking-wider">Detalles de Contratación</span>
+                    <div class="mt-4 mb-6">
+                        <div class="flex items-baseline space-x-2">
+                            <span id="page-price" class="text-4xl font-extrabold text-brand-deep dark:text-white">$0</span>
+                        </div>
+                        
+                        <!-- Banner de Promoción Transferencia (Apartado Principal) -->
+                        <div class="mt-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start gap-2">
+                            <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div class="text-xs">
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400">Promoción Transferencia:</span> 
+                                <p class="text-slate-500 dark:text-slate-300">Ahorrá un 22% abonando directo. Queda en <strong id="page-transfer-price" class="text-emerald-600 dark:text-emerald-400 font-extrabold">$0</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <button onclick="procesarCompra('comprar')" class="w-full bg-brand-deep dark:bg-white text-white dark:text-brand-deep font-semibold py-3 px-4 rounded-xl text-sm">Comprar Ahora</button>
+                    </div>
+                </div>
+                <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400 block">Medios de Pago</span>
+                    <div class="flex flex-wrap gap-1 text-[10px] font-bold text-blue-500"><span class="bg-blue-500/10 px-2 py-0.5 rounded">Mercado Pago</span><span class="bg-emerald-500/10 text-emerald-500 px-2 py-0.5 rounded">Transferencia</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= MODAL CORREGIDO ================= -->
+    <div id="pancarta-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-deep/60 backdrop-blur-md hidden opacity-0">
+        <div id="modal-content-card" class="bg-white dark:bg-brand-surface w-full max-w-5xl rounded-[2.5rem] border border-slate-200/60 dark:border-slate-800 shadow-2xl relative overflow-hidden transform scale-95 transition-all duration-300 max-h-[90vh] overflow-y-auto">
+            
+            <button onclick="cerrarPancartaModal()" class="absolute top-5 right-5 z-50 p-2.5 rounded-full bg-slate-100 dark:bg-brand-deep text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800/80 flex gap-2 overflow-x-auto pr-16">
+                <button id="btn-tab-seccion1" onclick="cambiarTabModal('seccion1')" class="px-4 py-2 text-xs font-bold rounded-full transition bg-brand-deep dark:bg-white text-white dark:text-brand-deep">Presencial Salta</button>
+                <button id="btn-tab-seccion2" onclick="cambiarTabModal('seccion2')" class="px-4 py-2 text-xs font-bold rounded-full transition bg-slate-100 dark:bg-brand-deep text-slate-600 dark:text-slate-400">Servicios Online</button>
+                <button id="btn-tab-seccion3" onclick="cambiarTabModal('seccion3')" class="px-4 py-2 text-xs font-bold rounded-full transition bg-slate-100 dark:bg-brand-deep text-slate-600 dark:text-slate-400">Asesoría 1 a 1</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-8 md:p-10">
+                <div class="lg:col-span-7">
+                    
+                    <div id="seccion1-modal" class="tab-content active">
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-3 py-1 rounded-full">Estrategia + Cobertura</span>
+                        <h2 class="text-3xl font-extrabold tracking-tight text-brand-deep dark:text-white mt-4 mb-6">ESTRATEGIA, EDICIÓN Y DIFUSIÓN COMPLETA (PRESENCIAL)</h2>
+                        <div class="text-slate-600 dark:text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
+                            <p>¿Querés que tu marca llegue a miles de personas pero no tenés tiempo de guionar o editar? Este pack combina mi estrategia de comunicación, producción audiovisual en Salta y el alcance de mis redes.</p>
+                             <p class="font-semibold text-brand-deep dark:text-white">¿Cómo trabajamos?</p>
+                             <ul class="list-disc pl-5 space-y-1">
+                                 <li><strong>Cobertura local:</strong> Me traslado a tu local en Salta Capital.</li>
+                                 <li><strong>Tomas Estéticas:</strong> Producción premium en alta definición.</li>
+                                 <li><strong>Edición:</strong> 1 reel estratégico y 2 historias con gancho.</li>
+                             </ul>
+                        </div>
+                    </div>
+
+                    <div id="seccion2-modal" class="tab-content">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-accent bg-blue-500/10 px-3 py-1 rounded-full">100% Online</span>
+                        <h2 class="text-3xl font-extrabold tracking-tight text-brand-deep dark:text-white mt-4 mb-6">ESTRATEGIA Y DIFUSIÓN A DISTANCIA</h2>
+                        <div class="text-slate-600 dark:text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
+                            <p>Ideal para marcas que ya producen su propio material pero necesitan la ingeniería y el alcance de una estructura de alta conversión.</p>
+                            <p class="font-semibold text-brand-deep dark:text-white">¿Cómo trabajamos?</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Envío de crudos:</strong> Compartís tus clips y fotos mediante drive.</li>
+                                <li><strong>Estructura Magnética:</strong> Armo la narrativa y locución profesional.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="seccion3-modal" class="tab-content">
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-500 bg-indigo-500/10 px-3 py-1 rounded-full">Mentoría 1 a 1</span>
+                        <h2 class="text-3xl font-extrabold tracking-tight text-brand-deep dark:text-white mt-4 mb-6">ASESORÍA VIRTUAL PARA POTENCIAR TU CUENTA</h2>
+                        <div class="text-slate-600 dark:text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
+                            <p>Auditoría privada en vivo de tu ecosistema para corregir errores visuales y trazar un plan de monetización claro de tu comunidad.</p>
+                            <p class="font-semibold text-brand-deep dark:text-white">¿Qué optimizaremos?</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Embudo de Ventas:</strong> Biografía clara y llamadas a la acción eficientes.</li>
+                                <li><strong>Plan de Acción:</strong> Tareas exactas a realizar los siguientes 15 días.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="lg:col-span-5 bg-slate-50 dark:bg-brand-deep/60 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase font-bold text-slate-400 tracking-wider">Detalles de Contratación</span>
+                        <div class="mt-4 mb-6">
+                            <div class="flex items-baseline space-x-2">
+                                <span id="modal-price" class="text-4xl font-extrabold text-brand-deep dark:text-white">$0</span>
+                            </div>
+
+                            <!-- Banner de Promoción Transferencia (Modal) -->
+                            <div class="mt-3 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start gap-2">
+                                <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div class="text-xs">
+                                    <span class="font-bold text-emerald-600 dark:text-emerald-400">Promoción Transferencia:</span> 
+                                    <p class="text-slate-500 dark:text-slate-300">Ahorrá un 22% abonando directo. Queda en <strong id="modal-transfer-price" class="text-emerald-600 dark:text-emerald-400 font-extrabold">$0</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="procesarCompra('comprar')" class="w-full bg-brand-deep dark:bg-white text-white dark:text-brand-deep font-semibold py-3.5 px-4 rounded-xl text-sm">Comprar Ahora</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="w-full max-w-7xl mx-auto px-6 py-6 text-center text-xs text-slate-400 dark:text-slate-600 border-t border-slate-200 dark:border-slate-900">
+        Tu Marketing Divino © 2026 — Desarrollado por Luca Baldiviezo.
+    </footer>
+
+    <script>
+        const serviciosData = {
+            seccion1: { precio: 102564, desc: 0.22 },
+            seccion2: { precio: 38462, desc: 0.22 },
+            seccion3: { precio: 76923, desc: 0.22 }
+        };
+
+        let servicioSeleccionado = 'seccion1';
+
+        // --- ANIMACIÓN SECUENCIAL (STAGGER) DE ENTRADA ---
+        window.addEventListener('DOMContentLoaded', () => {
+            gsap.fromTo('.interactive-card', 
+                { opacity: 0, y: 60, rotationX: -15 },
+                { opacity: 1, y: 0, rotationX: 0, duration: 0.8, stagger: 0.15, ease: 'power4.out' }
+            );
+            // Inicializar precios de la página principal dinámicamente con la sección activa
+            actualizarPreciosApartado(servicioSeleccionado);
+        });
+
+        // --- EFECTO INTERACTIVO 3D TILT EFFECT ---
+        document.querySelectorAll('.interactive-card').forEach(card => {
+            
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                
+                gsap.to(this, {
+                    rotationY: x * 20,  
+                    rotationX: -y * 20, 
+                    z: 15,              
+                    scale: 1.03,
+                    boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.45)",
+                    duration: 0.1,      
+                    ease: "power1.out"
+                });
+
+                gsap.to(this.querySelector('img'), {
+                    scale: 1.08,
+                    x: x * 10,
+                    y: y * 10,
+                    duration: 0.2,
+                    ease: "power1.out"
+                });
+            });
+
+            card.addEventListener('mouseleave', function() {
+                gsap.to(this, {
+                    rotationY: 0,
+                    rotationX: 0,
+                    z: 0,
+                    scale: 1,
+                    boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+
+                gsap.to(this.querySelector('img'), {
+                    scale: 1,
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+
+            card.addEventListener('click', function() {
+                const targetSection = this.getAttribute('data-target');
+                if (targetSection) {
+                    ejecutarScrollAPagina(targetSection);
+                }
+            });
+        });
+
+        function actualizarPreciosApartado(tabId) {
+            const data = serviciosData[tabId];
+            const priceEl = document.getElementById('page-price');
+            const transferPriceEl = document.getElementById('page-transfer-price');
+            if (priceEl) priceEl.innerText = `$${data.precio.toLocaleString('es-AR')}`;
+            if (transferPriceEl) transferPriceEl.innerText = `$${Math.round(data.precio * (1 - data.desc)).toLocaleString('es-AR')}`;
+        }
+
+        function ejecutarScrollAPagina(tabId) {
+            servicioSeleccionado = tabId;
+            document.querySelectorAll('#apartado-explicativo .tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`${tabId}-page`).classList.add('active');
+
+            actualizarPreciosApartado(tabId);
+
+            document.getElementById('apartado-explicativo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- MANEJO DEL MODAL ---
+        function abrirPancartaModal(tabId) {
+            const modal = document.getElementById('pancarta-modal');
+            const modalContent = document.getElementById('modal-content-card');
+            
+            document.body.style.overflow = 'hidden';
+            modal.classList.remove('hidden');
+            
+            gsap.to(modal, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+            gsap.to(modalContent, { scale: 1, y: 0, duration: 0.4, ease: 'back.out(1.2)' });
+
+            cambiarTabModal(tabId);
+        }
+
+        function cerrarPancartaModal() {
+            const modal = document.getElementById('pancarta-modal');
+            const modalContent = document.getElementById('modal-content-card');
+
+            document.body.style.overflow = '';
+            gsap.to(modalContent, { scale: 0.95, duration: 0.3, ease: 'power2.in' });
+            gsap.to(modal, { opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => {
+                modal.classList.add('hidden');
+            }});
+        }
+
+        function cambiarTabModal(tabId) {
+            servicioSeleccionado = tabId;
+            document.querySelectorAll('#pancarta-modal .tab-content').forEach(tab => tab.classList.remove('active'));
+            const content = document.getElementById(`${tabId}-modal`);
+            if(content) content.classList.add('active');
+
+            ['seccion1', 'seccion2', 'seccion3'].forEach(id => {
+                const btn = document.getElementById(`btn-tab-${id}`);
+                if(btn) {
+                    if(id === tabId) {
+                        btn.className = "px-4 py-2 text-xs font-bold rounded-full transition bg-brand-deep dark:bg-white text-white dark:text-brand-deep";
+                    } else {
+                        btn.className = "px-4 py-2 text-xs font-bold rounded-full transition bg-slate-100 dark:bg-brand-deep text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800";
+                    }
+                }
+            });
+
+            const data = serviciosData[tabId];
+            const priceEl = document.getElementById('modal-price');
+            const transferPriceEl = document.getElementById('modal-transfer-price');
+            if(priceEl) priceEl.innerText = `$${data.precio.toLocaleString('es-AR')}`;
+            if(transferPriceEl) transferPriceEl.innerText = `$${Math.round(data.precio * (1 - data.desc)).toLocaleString('es-AR')}`;
+        }
+
+        document.getElementById('pancarta-modal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarPancartaModal();
+        });
+
+        function procesarCompra(tipo) {
+            alert(`Procesando acción comercial para el servicio activo.`);
+        }
+
+        // --- MODO OSCURO ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            if(lightIcon) lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            if(darkIcon) darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            if(darkIcon && lightIcon) {
+                darkIcon.classList.toggle('hidden');
+                lightIcon.classList.toggle('hidden');
+            }
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
